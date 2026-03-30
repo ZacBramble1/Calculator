@@ -1,0 +1,73 @@
+# Calculator API Assessment
+
+I’m confident that anyone familiar with APIs will quickly grasp how this works, but I like to provide a clear overview anyway. I take pride in my work, and I built this project with a language I had to teach myself. C# it wasn’t part of my university degree so I’m always open to feedback and ways to improve. 
+
+I have used a couple of exntensions in VScode which were useful for this assessment and are necessary to run it:
+- Postman (can be swapped for REST client)
+- C#
+- C# Dev Kit
+- .NET Install Tool
+
+## Overview
+
+This project is a calculator API capable of handling multiple mathematical operations, including nested operations, all built with a clean, layered architecture.  
+
+The API supports both JSON and XML requests and demonstrates a clear separation between the API layer, business logic, and tests.  
+
+## Architecture
+
+The solution is divided into three main projects:
+
+- **Calculator.Api**  
+  - ASP.NET Core Web API  
+  - Handles HTTP requests and content negotiation (JSON/XML)  
+
+- **Calculator.Core**  
+  - Contains all business logic  
+  - Defines operation interfaces and implementations  
+  - Uses a factory pattern for creating operations  
+  - Handles DTO conversions  
+
+- **Calculator.Tests**  
+  - Unit tests for the operation logic  
+
+## Operations used
+
+- Addition  
+- Subtraction  
+- Multiplication  
+- Division  
+
+Operations can be nested recursively, allowing for complex calculations.  
+
+## Getting Started
+
+### 2. Restore Dependencies
+
+- dotnet restore
+
+### 3. Build the solution
+
+- dotnet build
+
+### 4. Run the API
+
+- dotnet run --project Calculator.Api
+
+### 5. Test the API
+- You can send requests in either JSON or XML format.
+- Example endpoint: https://localhost:{port}/api/calculator
+- I tested the API using Postman, which I found to be beginner friendly for alternating between different   requests.
+- You can also use tools like curl or any other API client to test.
+
+### 6. Run Unit Tests
+
+- dotnet test
+
+### Screenshots
+
+### VS Code Terminal
+[Calculator running in VS Code terminal](images/vscode-terminal.png)
+
+### Postman Example
+[Example request in Postman](images/postman-example.png)
